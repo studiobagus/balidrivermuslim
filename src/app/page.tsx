@@ -45,7 +45,7 @@ export default function HomePage() {
       <div className="premium-hero-inner">
         <div className="hero-copy">
           <span className="hero-eyebrow"><ShieldCheck size={15}/> PRIVATE TOUR · MUSLIM DRIVER · BALI</span>
-          <h1>Explore Bali in Comfort. <em>Your Journey, Your Way.</em></h1>
+          <h1>Private Tour Bali <em>with Professional Muslim Driver</em></h1>
           <p className="hero-lead">Private Bali tours with a professional Muslim driver, a comfortable vehicle and a flexible itinerary built around your travel plans.</p>
           <ul className="hero-points">
             <li><CheckCircle2/> Professional Muslim driver</li>
