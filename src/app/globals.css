@@ -1,16 +1,18 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap");
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-:root{color-scheme:light;--forest:#063b31;--green:#078344;--gold:#f2bd43;--ink:#10231e}
+:root{color-scheme:light;--forest:#064532;--green:#078548;--gold:#f2bd43;--ink:#101d19}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:#fff;color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+body{margin:0;background:#fff;color:var(--ink);font-family:Inter,Arial,Helvetica,sans-serif}
 a{color:inherit;text-decoration:none}
 button,a{-webkit-tap-highlight-color:transparent}
 ::selection{background:#f4d88b;color:#063b31}
-.premium-hero{position:relative;min-height:490px;overflow:hidden;background:#082f2a;color:white}
+.site-header{position:absolute!important;top:0;left:0;width:100%;background:transparent!important;border:0!important}.site-header>div{max-width:1024px;margin:12px auto 0;padding:9px 18px;border:1px solid #ffffff18;border-radius:999px;background:rgba(0,48,40,.76);backdrop-filter:blur(12px)}
+.premium-hero{position:relative;min-height:430px;overflow:hidden;background:#082f2a;color:white}
 .premium-hero-bg{position:absolute;inset:0;background-size:cover;background-position:center 47%}
-.premium-hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:20px;max-width:1240px;min-height:490px;margin:auto;padding:58px 42px 86px}
+.premium-hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:12px;max-width:1120px;min-height:430px;margin:auto;padding:94px 42px 66px}
 .hero-copy{position:relative;z-index:2;max-width:570px}
 .gold-pill{display:inline-flex;align-items:center;gap:8px;border-radius:999px;background:var(--gold);padding:8px 15px;color:#17251d;font-size:12px;font-weight:800;box-shadow:0 5px 20px #0002}
 .hero-copy h1{margin:18px 0 8px;font-size:clamp(42px,5vw,68px);line-height:1.02;font-weight:900;letter-spacing:-2.5px}
@@ -23,7 +25,7 @@ button,a{-webkit-tap-highlight-color:transparent}
 .gold-button{min-height:44px;padding:0 25px;background:linear-gradient(135deg,#f8d46d,#e5a921);color:#17251d;box-shadow:0 7px 20px #0003}
 .hero-vehicle{position:relative;align-self:end;height:340px}
 .hero-vehicle img{position:absolute;right:-25px;bottom:-30px;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 22px 18px #0006)}
-.booking-wrap{position:relative;z-index:3;max-width:1240px;margin:-37px auto 0;padding:0 42px}
+.booking-wrap{position:relative;z-index:3;max-width:1120px;margin:-35px auto 0;padding:0 24px}
 .booking-panel{display:grid;grid-template-columns:1fr 1fr 1fr 215px;align-items:center;gap:8px;border:1px solid #e8ece9;border-radius:17px;background:#fff;padding:13px;box-shadow:0 12px 34px #0b29231c}
 .booking-field{display:flex;align-items:center;gap:12px;min-width:0;min-height:56px;padding:8px 12px;border-right:1px solid #e8ece9;color:var(--forest)}
 .booking-field>svg:first-child{width:23px;height:23px;flex:none;stroke-width:2.5}
@@ -33,14 +35,14 @@ button,a{-webkit-tap-highlight-color:transparent}
 .booking-field small{margin-top:4px;color:#7a8580;font-size:12px}
 .booking-field .booking-chevron{width:15px;height:15px;margin-left:auto;color:#69746e}
 .booking-submit{display:flex;align-items:center;justify-content:center;gap:9px;min-height:49px;border-radius:9px;background:linear-gradient(135deg,#07894a,#056b3b);color:#fff;font-size:13px;font-weight:800;box-shadow:0 5px 12px #0783442c}
-.benefit-section{max-width:1240px;margin:0 auto;padding:18px 42px 12px}
+.benefit-section{max-width:1120px;margin:0 auto;padding:14px 24px 8px}
 .benefit-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
 .benefit-card{display:flex;align-items:center;gap:13px;min-height:72px;border:1px solid #f0f2ef;border-radius:15px;background:#fff;padding:13px 17px;box-shadow:0 5px 18px #10231e08}
 .benefit-card>svg{width:29px;height:29px;flex:none;color:#087b43;stroke-width:2.3}
 .benefit-card b,.benefit-card small{display:block}
 .benefit-card b{font-size:12px;font-weight:800}
 .benefit-card small{margin-top:4px;color:#7a8580;font-size:10px}
-.about-premium{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:55px;max-width:1160px;margin:0 auto;padding:35px 42px 48px}
+.about-premium{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:55px;max-width:1080px;margin:0 auto;padding:26px 24px 32px}
 .about-photos{position:relative;min-height:245px}
 .about-main{position:absolute;left:0;top:0;width:72%;height:218px;border-radius:26px;object-fit:cover;box-shadow:0 12px 30px #10231e20}
 .about-inset{position:absolute;right:0;top:18px;width:46%;height:205px;border:7px solid white;border-radius:50%;object-fit:cover;box-shadow:0 10px 25px #10231e30}
@@ -49,14 +51,14 @@ button,a{-webkit-tap-highlight-color:transparent}
 .about-copy h2,.fleet-heading h2{margin:10px 0 8px;color:#10231e;font-size:clamp(27px,3vw,36px);font-weight:900;letter-spacing:-1px}
 .about-copy p{max-width:560px;color:#46534d;font-size:14px;line-height:1.75}
 .green-button{margin-top:10px;min-height:39px;padding:0 17px;background:#087b43;color:white}
-.fleet-section{max-width:1240px;margin:0 auto;padding:15px 42px 55px}
+.fleet-section{max-width:1120px;margin:0 auto;padding:8px 24px 28px}
 .fleet-heading{text-align:center;margin-bottom:23px}
 .fleet-heading h2{margin:8px 0 4px;font-size:30px}
 .fleet-heading p{margin:0;color:#78827d;font-size:13px}
 .fleet-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .fleet-card{overflow:hidden;border:1px solid #edf0ed;border-radius:19px;background:#fff;box-shadow:0 8px 26px #10231e0c;transition:transform .2s ease,box-shadow .2s ease}
 .fleet-card:hover{transform:translateY(-4px);box-shadow:0 14px 32px #10231e18}
-.fleet-image{position:relative;display:grid;place-items:center;height:165px;background:linear-gradient(180deg,#f8faf8,#eef2ef);padding:12px}
+.fleet-image{position:relative;display:grid;place-items:center;height:115px;background:#fff;padding:12px}
 .fleet-image img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
 .fleet-tag{position:absolute;top:12px;left:12px;border-radius:999px;background:#fff;padding:5px 9px;color:#087b43;font-size:9px;font-weight:800;box-shadow:0 3px 10px #0001}
 .fleet-info{padding:13px 14px 15px}
@@ -68,27 +70,28 @@ button,a{-webkit-tap-highlight-color:transparent}
 .fleet-bottom{display:flex;flex-direction:column;gap:10px;padding-top:12px}
 .fleet-bottom b{color:#24342d;font-size:11px}
 .fleet-bottom a{display:flex;align-items:center;justify-content:center;gap:7px;min-height:34px;border-radius:999px;background:#078344;color:white;font-size:10px;font-weight:800}
-.wide-cta{position:relative;display:flex;align-items:center;justify-content:space-between;gap:24px;max-width:1160px;min-height:110px;margin:0 auto 10px;overflow:hidden;border-radius:22px;background:linear-gradient(90deg,#064a35ed,#064a35a8),url('https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1400&q=85') center 54%/cover;padding:22px 42px;color:white}
+.wide-cta{position:relative;display:flex;align-items:center;justify-content:space-between;gap:24px;max-width:1080px;min-height:82px;margin:0 auto 8px;overflow:hidden;border-radius:22px;background:linear-gradient(90deg,#064a35ed,#064a35a8),url('https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1400&q=85') center 54%/cover;padding:22px 42px;color:white}
 .wide-cta span{color:#f5d37b;font-size:11px;font-weight:800}
 .wide-cta h2{margin:4px 0;font-size:22px;font-weight:900}
 .wide-cta p{margin:0;color:#ffffffd1;font-size:12px}
 .wide-cta>a{display:flex;align-items:center;gap:9px;white-space:nowrap;border-radius:999px;background:white;padding:13px 18px;color:#075b3a;font-size:11px;font-weight:900}
 @media(max-width:900px){.premium-hero-inner{padding-left:28px;padding-right:28px}.booking-wrap,.benefit-section,.about-premium,.fleet-section{padding-left:24px;padding-right:24px}.fleet-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.about-premium{gap:30px}.wide-cta{margin-left:24px;margin-right:24px}}
 @media(max-width:640px){
+ .site-header>div{margin:10px 12px 0;padding:8px 13px;border-radius:18px}
  body{padding-bottom:66px}
  .premium-hero{min-height:0}
  .premium-hero-bg{background-position:62% center}
- .premium-hero-inner{display:block;min-height:0;padding:28px 20px 76px}
+ .premium-hero-inner{display:block;min-height:0;padding:125px 20px 54px}
  .hero-copy{max-width:100%}
  .gold-pill{padding:7px 11px;font-size:10px}
- .hero-copy h1{margin:14px 0 7px;font-size:39px;letter-spacing:-1.5px}
+ .hero-copy h1{margin:14px 0 7px;font-size:36px;letter-spacing:-1.5px}
  .hero-lead{max-width:290px;font-size:17px}
  .hero-points{gap:7px;margin:14px 0 17px;font-size:11px}
  .hero-points svg{width:16px;height:16px}
  .gold-button{min-height:39px;padding:0 19px;font-size:11px}
  .hero-vehicle{height:125px;margin-top:-3px}
  .hero-vehicle img{right:-8px;bottom:-30px;width:68%;height:175px}
- .booking-wrap{margin:-28px auto 0;padding:0 14px}
+ .booking-wrap{margin:-24px auto 0;padding:0 14px}
  .booking-panel{grid-template-columns:1fr;gap:0;border-radius:15px;padding:9px}
  .booking-field{min-height:52px;border-right:0;border-bottom:1px solid #edf0ed;padding:7px 9px}
  .booking-field small{font-size:11px}
@@ -112,7 +115,7 @@ button,a{-webkit-tap-highlight-color:transparent}
  .fleet-heading p{font-size:11px}
  .fleet-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
  .fleet-card{border-radius:14px}
- .fleet-image{height:112px;padding:7px}
+ .fleet-image{height:94px;padding:7px}
  .fleet-tag{top:7px;left:7px;padding:4px 7px;font-size:8px}
  .fleet-info{padding:10px}
  .fleet-info h3{font-size:12px}
