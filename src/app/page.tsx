@@ -70,14 +70,14 @@ export default function HomePage() {
       <div className="about-copy">
         <span className="section-kicker">Your Bali Journey</span>
         <h2>A More Personal Way to Explore Bali</h2>
-        <p>Make the most of your time in Bali with a private tour designed around your interests. Enjoy the flexibility to explore at a comfortable pace, with a professional Muslim driver and a private vehicle for your journey.</p>
+        <p>Bali Driver Muslim offers a private Muslim tour in Bali, designed around your interests and travel preferences. Enjoy the flexibility to explore at a comfortable pace, with a professional Muslim driver and a private vehicle for your journey.</p>
         <p>Whether you are travelling as a couple, with family or with friends, share your plans with us and let’s arrange a trip that works for you.</p>
         <a className="green-button" href={whatsappLink(bookingMessage)} target="_blank" rel="noreferrer">Discuss Your Trip <ArrowRight size={15}/></a>
       </div>
     </section>
 
     <section className="fleet-section" id="experience">
-      <div className="fleet-heading"><span className="section-kicker">One Service, Made Around You</span><h2>Your Private Tour, Your Way</h2><p>A personal travel experience shaped around your preferred places, pace and needs.</p></div>
+      <div className="fleet-heading"><span className="section-kicker">One Service, Made Around You</span><h2>Muslim Tour Bali, Planned Around You</h2><p>A personal travel experience shaped around your preferred places, pace and needs.</p></div>
       <div className="grid gap-4 md:grid-cols-3">
         <article className="rounded-2xl border border-[#e8eee9] p-6"><MapPin className="text-[#087b43]" size={27}/><h3 className="mt-4 font-extrabold text-[#10231e]">Choose Your Destinations</h3><p className="mt-2 text-sm leading-6 text-[#64716a]">Tell us the sights and areas you would like to discover around Bali.</p></article>
         <article className="rounded-2xl border border-[#e8eee9] p-6"><Clock3 className="text-[#087b43]" size={27}/><h3 className="mt-4 font-extrabold text-[#10231e]">Set Your Own Pace</h3><p className="mt-2 text-sm leading-6 text-[#64716a]">Discuss your preferred schedule and the time you want to spend at each stop.</p></article>
