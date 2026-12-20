@@ -3,6 +3,7 @@
 import { ArrowRight, CheckCircle2, Clock3, Compass, HeartHandshake, MapPin, MessageCircle, ShieldCheck, Users, CarFront, CalendarDays, HelpCircle } from "lucide-react";
 import { whatsappLink } from "@/lib/site";
 
+const basePath = process.env.NODE_ENV === "production" ? "/balidrivermuslim" : "";
 const hero = "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=2200&q=90";
 const destinations = [
   { name: "Ubud", detail: "Rice terraces, art, culture and nature.", image: "https://images.unsplash.com/photo-1530789253388-582c481c54b0?auto=format&fit=crop&w=900&q=85" },
@@ -11,10 +12,10 @@ const destinations = [
   { name: "Tanah Lot", detail: "A memorable coastal temple landscape.", image: "https://images.unsplash.com/photo-1573790387438-4da905039392?auto=format&fit=crop&w=900&q=85" }
 ];
 const vehicles = [
-  { name: "City Car", detail: "A practical choice for couples and light travel.", image: "/images/vehicles/city-car.webp", alt: "City car for private Bali tour with Muslim driver", passengers: "1–3 passengers", luggage: "1–2 bags", category: "Compact" },
-  { name: "Family MPV", detail: "Comfortable space for family trips and small groups.", image: "/images/vehicles/family-mpv.webp", alt: "Family MPV vehicle for Bali private tour", passengers: "1–5 passengers", luggage: "2–3 bags", category: "Family choice" },
-  { name: "Premium MPV", detail: "An upgraded option for a more spacious journey.", image: "/images/vehicles/premium-mpv.webp", alt: "Premium MPV for private driver service in Bali", passengers: "1–5 passengers", luggage: "2–3 bags", category: "Premium" },
-  { name: "Group Van", detail: "Suitable for larger groups travelling together.", image: "/images/vehicles/group-van.webp", alt: "Group passenger van for Bali tour transportation", passengers: "6–12 passengers", luggage: "Based on configuration", category: "Group travel" }
+  { name: "City Car", detail: "A practical choice for couples and light travel.", image: `${basePath}/images/vehicles/city-car.webp`, alt: "City car for private Bali tour with Muslim driver", passengers: "1–3 passengers", luggage: "1–2 bags", category: "Compact" },
+  { name: "Family MPV", detail: "Comfortable space for family trips and small groups.", image: `${basePath}/images/vehicles/family-mpv.webp`, alt: "Family MPV vehicle for Bali private tour", passengers: "1–5 passengers", luggage: "2–3 bags", category: "Family choice" },
+  { name: "Premium MPV", detail: "An upgraded option for a more spacious journey.", image: `${basePath}/images/vehicles/premium-mpv.webp`, alt: "Premium MPV for private driver service in Bali", passengers: "1–5 passengers", luggage: "2–3 bags", category: "Premium" },
+  { name: "Group Van", detail: "Suitable for larger groups travelling together.", image: `${basePath}/images/vehicles/group-van.webp`, alt: "Group passenger van for Bali tour transportation", passengers: "6–12 passengers", luggage: "Based on configuration", category: "Group travel" }
 ];
 const benefits = [
   { icon: ShieldCheck, title: "Professional Muslim Driver", text: "Considerate service throughout your Bali journey." },
@@ -55,7 +56,7 @@ export default function HomePage() {
         </div>
         <div className="hero-visual">
           <div className="hero-image-frame">
-            <img src="/images/hero/bali-private-tour.webp" alt="Private Bali tour scenery and comfortable travel with a professional Muslim driver" width="900" height="720" fetchPriority="high" />
+            <img src={`${basePath}/images/hero/bali-private-tour.webp`} alt="Private Bali tour scenery and comfortable travel with a professional Muslim driver" width="900" height="720" fetchPriority="high" />
           </div>
           <div className="hero-note"><span className="hero-note-icon"><ShieldCheck size={19}/></span><span><b>Travel with peace of mind</b><small>Personal service across Bali</small></span></div>
         </div>
