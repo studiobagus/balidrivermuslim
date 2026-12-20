@@ -11,10 +11,10 @@ const destinations = [
   { name: "Tanah Lot", detail: "A memorable coastal temple landscape.", image: "https://images.unsplash.com/photo-1573790387438-4da905039392?auto=format&fit=crop&w=900&q=85" }
 ];
 const vehicles = [
-  { name: "City Car", detail: "A practical choice for couples and light travel." },
-  { name: "Family MPV", detail: "Comfortable space for family trips and small groups." },
-  { name: "Premium MPV", detail: "An upgraded option for a more spacious journey." },
-  { name: "Group Van", detail: "Suitable for larger groups travelling together." }
+  { name: "City Car", detail: "A practical choice for couples and light travel.", image: "/images/vehicles/city-car.webp", alt: "City car for private Bali tour with Muslim driver", passengers: "1–3 passengers", luggage: "1–2 bags", category: "Compact" },
+  { name: "Family MPV", detail: "Comfortable space for family trips and small groups.", image: "/images/vehicles/family-mpv.webp", alt: "Family MPV vehicle for Bali private tour", passengers: "1–5 passengers", luggage: "2–3 bags", category: "Family choice" },
+  { name: "Premium MPV", detail: "An upgraded option for a more spacious journey.", image: "/images/vehicles/premium-mpv.webp", alt: "Premium MPV for private driver service in Bali", passengers: "1–5 passengers", luggage: "2–3 bags", category: "Premium" },
+  { name: "Group Van", detail: "Suitable for larger groups travelling together.", image: "/images/vehicles/group-van.webp", alt: "Group passenger van for Bali tour transportation", passengers: "6–12 passengers", luggage: "Based on configuration", category: "Group travel" }
 ];
 const benefits = [
   { icon: ShieldCheck, title: "Professional Muslim Driver", text: "Considerate service throughout your Bali journey." },
@@ -40,20 +40,25 @@ export default function HomePage() {
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
     <section className="premium-hero">
-      <div className="premium-hero-bg" style={{ backgroundImage: `linear-gradient(90deg,rgba(2,28,24,.91),rgba(2,28,24,.66) 52%,rgba(2,28,24,.12)),url(${hero})` }} />
+      <div className="premium-hero-bg" aria-hidden="true" />
       <div className="premium-hero-inner">
         <div className="hero-copy">
-          <span className="gold-pill"><ShieldCheck size={15}/> Private · Muslim-Friendly · Personalised</span>
-          <h1>Private Tour Bali <em>with Professional Muslim Driver</em></h1>
-          <p className="hero-lead">Explore Bali at your own pace with a professional Muslim driver, a private vehicle and an itinerary shaped around your travel plans.</p>
+          <span className="hero-eyebrow"><ShieldCheck size={15}/> PRIVATE TOUR · MUSLIM DRIVER · BALI</span>
+          <h1>Explore Bali in Comfort. <em>Your Journey, Your Way.</em></h1>
+          <p className="hero-lead">Private Bali tours with a professional Muslim driver, a comfortable vehicle and a flexible itinerary built around your travel plans.</p>
           <ul className="hero-points">
             <li><CheckCircle2/> Professional Muslim driver</li>
-            <li><CheckCircle2/> Private and comfortable travel</li>
+            <li><CheckCircle2/> Private vehicle for your group</li>
             <li><CheckCircle2/> Flexible destinations and schedule</li>
           </ul>
-          <a className="gold-button" href={whatsappLink(bookingMessage)} target="_blank" rel="noreferrer">Plan Your Private Tour <ArrowRight size={17}/></a>
+          <a className="hero-primary-button" href={whatsappLink(bookingMessage)} target="_blank" rel="noreferrer">Plan Your Private Tour <ArrowRight size={17}/></a>
         </div>
-        <div className="hero-vehicle"><img src="https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=1000&q=85" alt="Private vehicle for a Bali tour" /></div>
+        <div className="hero-visual">
+          <div className="hero-image-frame">
+            <img src="/images/hero/bali-private-tour.webp" alt="Private Bali tour scenery and comfortable travel with a professional Muslim driver" width="900" height="720" fetchPriority="high" />
+          </div>
+          <div className="hero-note"><span className="hero-note-icon"><ShieldCheck size={19}/></span><span><b>Travel with peace of mind</b><small>Personal service across Bali</small></span></div>
+        </div>
       </div>
     </section>
 
@@ -92,7 +97,10 @@ export default function HomePage() {
 
     <section className="fleet-section" id="vehicles">
       <div className="fleet-heading"><span className="section-kicker">Private Transportation</span><h2>Choose a Vehicle for Your Journey</h2><p>Vehicle recommendations depend on passenger numbers, luggage and availability.</p></div>
-      <div className="fleet-grid">{vehicles.map((vehicle)=><article className="fleet-card" key={vehicle.name}><div className="fleet-image"><CarFront size={48} className="text-[#087b43]"/></div><div className="fleet-info"><h3>{vehicle.name}</h3><p>{vehicle.detail}</p><div className="fleet-bottom"><a href={whatsappLink(bookingMessage + "\nVehicle preference: " + vehicle.name)} target="_blank" rel="noreferrer">Ask About This Vehicle <ArrowRight size={13}/></a></div></div></article>)}</div>
+      <div className="vehicle-grid">{vehicles.map((vehicle)=><article className="vehicle-card" key={vehicle.name}>
+        <div className="vehicle-photo"><span className="vehicle-category">{vehicle.category}</span><img src={vehicle.image} alt={vehicle.alt} width="720" height="450" loading="lazy" /></div>
+        <div className="vehicle-content"><h3>{vehicle.name}</h3><p>{vehicle.detail}</p><div className="vehicle-meta"><span><Users size={15}/>{vehicle.passengers}</span><span><CarFront size={15}/>{vehicle.luggage}</span></div><a href={whatsappLink(bookingMessage + "\nVehicle preference: " + vehicle.name)} target="_blank" rel="noreferrer">Ask About This Vehicle <ArrowRight size={14}/></a></div>
+      </article>)}</div>
     </section>
 
     <section className="fleet-section" id="how-to-book">
