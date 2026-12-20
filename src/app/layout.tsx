@@ -5,21 +5,24 @@ import { Footer } from "@/components/footer";
 import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteConfig.url),
+  metadataBase: new URL(siteConfig.url + "/"),
   title: {
     default: "Private Tour Bali with Professional Muslim Driver | Bali Driver Muslim",
     template: "%s | Bali Driver Muslim"
   },
-  description: "Discover Bali with a private tour and professional Muslim driver. Enjoy a private vehicle, flexible itinerary and a comfortable way to explore Bali. Enquire today.",
+  description: "Book a Private Tour Bali with a professional Muslim driver. Explore Bali in a private vehicle with a flexible itinerary, thoughtful service and personal travel arrangements.",
   keywords: [
+    "Private Tour Bali with Professional Muslim Driver",
     "private tour bali",
     "bali driver muslim",
     "muslim tour bali",
     "private bali tour with driver",
-    "bali private tour",
-    "professional muslim driver bali"
+    "bali private driver",
+    "professional muslim driver bali",
+    "private transportation bali"
   ],
   applicationName: siteConfig.name,
+  category: "Travel and Tourism",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
@@ -42,6 +45,28 @@ export const metadata: Metadata = {
   }
 };
 
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": siteConfig.url + "/#website",
+      "url": siteConfig.url + "/",
+      "name": "Bali Driver Muslim",
+      "alternateName": "Private Tour Bali with Professional Muslim Driver",
+      "description": siteConfig.description,
+      "inLanguage": "en"
+    },
+    {
+      "@type": "Organization",
+      "@id": siteConfig.url + "/#organization",
+      "name": "Bali Driver Muslim",
+      "url": siteConfig.url + "/",
+      "description": siteConfig.description
+    }
+  ]
+};
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return <html lang="en"><body><a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:z-[100] focus:bg-white focus:p-4">Skip to content</a><Header/><main id="main-content">{children}</main><Footer/></body></html>;
+  return <html lang="en"><body><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} /><a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:z-[100] focus:bg-white focus:p-4">Skip to content</a><Header/><main id="main-content">{children}</main><Footer/></body></html>;
 }
