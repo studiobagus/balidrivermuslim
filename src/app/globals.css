@@ -126,3 +126,7 @@ button,a{-webkit-tap-highlight-color:transparent}
  .wide-cta h2{font-size:19px}
  .wide-cta>a{width:max-content;margin-top:14px;padding:11px 14px}
 }
+
+.brand-mark{display:grid;place-items:center;width:43px;height:43px;border-radius:50%;background:linear-gradient(145deg,#f5d36f,#d9a62c);color:#064532;box-shadow:0 4px 14px #0002}
+.mobile-bottom-nav{display:none}
+@media(max-width:640px){.mobile-bottom-nav{position:fixed;z-index:60;right:0;bottom:0;left:0;display:grid;grid-template-columns:repeat(4,1fr);height:66px;border-top:1px solid #ffffff20;background:#032f27;box-shadow:0 -8px 24px #001b1530;padding-bottom:env(safe-area-inset-bottom)}.mobile-bottom-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#fff;font-size:9px;font-weight:700}.mobile-bottom-nav svg{width:19px;height:19px;color:#f2c45e}.mobile-bottom-nav a:last-child{color:#f2c45e}}
