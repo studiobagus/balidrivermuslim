@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import {useMemo,useState} from "react";
-import {ArrowRight,CalendarDays,CarFront,CheckCircle2,Clock3,Headphones,MapPin,MessageCircle,Search,ShieldCheck,Users,Wind,Luggage,SlidersHorizontal} from "lucide-react";
+import {ArrowRight,CalendarDays,CheckCircle2,Clock3,Headphones,MessageCircle,Search,ShieldCheck,Users,Wind,Luggage} from "lucide-react";
 import {whatsappLink} from "@/lib/site";
 const hero="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=2200&q=90";
 const fleet=([
