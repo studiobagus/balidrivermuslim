@@ -1,7 +1,7 @@
 export const siteConfig = {
   name: "Bali Driver Muslim",
   url: "https://studiobagus.github.io/balidrivermuslim",
-  description: "Private tour Bali dengan supir Muslim profesional. Jelajahi destinasi wisata Bali dengan mobil pribadi, perjalanan fleksibel, nyaman, aman, dan ramah keluarga.",
+  description: "Private Tour Bali with Professional Muslim Driver. Explore Bali in a private vehicle with a flexible itinerary and personal travel arrangements.",
   whatsapp: "6281234567890",
   email: "hello@balidrivermuslim.com"
 };
