@@ -1,18 +1,118 @@
 "use client";
+
 import Link from "next/link";
-import {useMemo,useState} from "react";
-import {ArrowRight,CalendarDays,CheckCircle2,Clock3,Headphones,MessageCircle,Search,ShieldCheck,Users,Wind,Luggage} from "lucide-react";
-import {whatsappLink} from "@/lib/site";
-const hero="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=2200&q=90";
-const fleet=([
-["Daihatsu Ayla","City Car",4,2,"https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=900&q=85"],["Toyota Avanza","MPV",6,2,"https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=900&q=85"],["Suzuki Ertiga (R3)","MPV",6,2,"https://images.unsplash.com/photo-1617469767053-d3b523a0b982?auto=format&fit=crop&w=900&q=85"],["Mitsubishi Xpander","MPV",6,2,"https://images.unsplash.com/photo-1617469767053-d3b523a0b982?auto=format&fit=crop&w=900&q=85"],["Toyota Innova Reborn","MPV Premium",6,3,"https://images.unsplash.com/photo-1617469767053-d3b523a0b982?auto=format&fit=crop&w=900&q=85"],["Toyota Innova Zenix","MPV Premium",6,3,"https://images.unsplash.com/photo-1617469767053-d3b523a0b982?auto=format&fit=crop&w=900&q=85"],["Toyota Hiace Premio","Van Premium",10,8,"https://images.unsplash.com/photo-1566933293069-b55c7f326dd4?auto=format&fit=crop&w=900&q=85"],["Toyota Hiace Commuter","Van",14,10,"https://images.unsplash.com/photo-1566933293069-b55c7f326dd4?auto=format&fit=crop&w=900&q=85"],["Toyota Alphard","Luxury",5,3,"https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=900&q=85"],["Toyota Vellfire","Luxury",5,3,"https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=900&q=85"],["Toyota Fortuner","SUV",5,3,"https://images.unsplash.com/photo-1617469767053-d3b523a0b982?auto=format&fit=crop&w=900&q=85"],["Mitsubishi Pajero Sport","SUV",5,3,"https://images.unsplash.com/photo-1617469767053-d3b523a0b982?auto=format&fit=crop&w=900&q=85"],["Toyota Innova","MPV",6,3,"https://images.unsplash.com/photo-1617469767053-d3b523a0b982?auto=format&fit=crop&w=900&q=85"],["Suzuki XL7","SUV",6,2,"https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=900&q=85"],["Honda BR-V","SUV",6,2,"https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=900&q=85"],["Toyota Calya","MPV",6,2,"https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=900&q=85"],["Toyota Voxy","MPV Premium",6,3,"https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=900&q=85"],["Isuzu Elf","Minibus",15,12,"https://images.unsplash.com/photo-1566933293069-b55c7f326dd4?auto=format&fit=crop&w=900&q=85"]
-] as const).map(([name,type,seats,bags,image])=>({name,type,seats,bags,image,note:"Pilihan nyaman untuk perjalanan di Bali"}));
-const benefits=[{icon:ShieldCheck,title:"Aman & Terpercaya",text:"Driver berpengalaman"},{icon:Users,title:"Sopir Muslim",text:"Untuk kenyamanan Anda"},{icon:Clock3,title:"Tepat Waktu",text:"Sesuai jadwal"},{icon:Headphones,title:"Fleksibel Sesuai Itinerary",text:"Siap membantu"}];
-const businessSchema={"@context":"https://schema.org","@type":"TouristTrip","name":"Private Tour Bali dengan Supir Muslim Profesional","description":"Private tour di Bali dengan supir Muslim profesional dan kendaraan pribadi. Rute perjalanan fleksibel untuk keluarga, pasangan, dan wisatawan Muslim.","touristType":["Wisatawan Muslim","Keluarga","Private travelers"],"itinerary":{"@type":"ItemList","name":"Destinasi wisata Bali","itemListElement":["Ubud","Kintamani","Tanah Lot","Uluwatu","Nusa Dua"].map((name,position)=>({"@type":"ListItem",position:position+1,name}))},"provider":{"@type":"Organization","name":"Bali Driver Muslim","url":"https://studiobagus.github.io/balidrivermuslim/"}};
-export default function HomePage(){const [service,setService]=useState("Private Tour Bali + Driver Muslim Profesional"),[date,setDate]=useState(""),[location,setLocation]=useState(""),[capacity,setCapacity]=useState("Semua kapasitas"),[query,setQuery]=useState("");const filtered=useMemo(()=>fleet.filter(c=>(capacity==="Semua kapasitas"||(capacity==="1–6 penumpang"&&c.seats<=6)||(capacity==="7+ penumpang"&&c.seats>=7))&&(!query||c.name.toLowerCase().includes(query.toLowerCase())||c.type.toLowerCase().includes(query.toLowerCase()))),[capacity,query]);const msg="Assalamu’alaikum, saya ingin booking Private Tour Bali dengan Supir Muslim Profesional.\nLayanan: Private Tour Bali dengan Supir Muslim Profesional+"\nTanggal: "+(date||"Belum ditentukan")+"\nLokasi jemput: "+(location||"Belum ditentukan");return <>
-<section className="premium-hero"><div className="premium-hero-bg" style={{backgroundImage:`linear-gradient(90deg,rgba(2,28,24,.88),rgba(2,28,24,.55) 48%,rgba(2,28,24,.08)),url(${hero})`}}/><div className="premium-hero-inner"><div className="hero-copy"><span className="gold-pill"><ShieldCheck size={15}/> Aman · Halal · Profesional</span><h1>Private Tour Bali <em>bersama Supir Muslim</em></h1><p className="hero-lead">Jelajahi keindahan Bali dengan supir Muslim profesional, mobil pribadi, dan itinerary fleksibel sesuai keinginan Anda.</p><ul className="hero-points"><li><CheckCircle2/> Sopir Muslim Berpengalaman</li><li><CheckCircle2/> Harga Transparan & Terjangkau</li><li><CheckCircle2/> Layanan 24 Jam</li></ul><a className="gold-button" href={whatsappLink("Assalamu’alaikum, saya ingin memesan layanan Bali Driver Muslim.")} target="_blank" rel="noreferrer">Pesan Sekarang <ArrowRight size={17}/></a></div><div className="hero-vehicle"><img src={fleet[1].image} alt="Mobil untuk perjalanan wisata Bali"/></div></div></section>
-<section className="booking-wrap" id="cari-driver"><div className="booking-panel"><label className="booking-field"><CalendarDays/><span><b>Tanggal Mulai</b><input aria-label="Tanggal mulai perjalanan" type="date" value={startDate} min={new Date().toISOString().slice(0,10)} onChange={e=>{setStartDate(e.target.value);if(endDate&&endDate<e.target.value)setEndDate("");}}/></span></label><label className="booking-field"><CalendarDays/><span><b>Tanggal Selesai</b><input aria-label="Tanggal selesai perjalanan" type="date" value={endDate} min={startDate||new Date().toISOString().slice(0,10)} onChange={e=>setEndDate(e.target.value)}/></span></label><label className="booking-field"><Users/><span><b>Jumlah Orang</b><select aria-label="Jumlah penumpang" value={people} onChange={e=>setPeople(e.target.value)}>{Array.from({length:15},(_,i)=><option key={i+1} value={String(i+1)}>{i+1} orang</option>)}</select></span></label><a className="booking-submit" href={whatsappLink(msg)} target="_blank" rel="noreferrer"><Search size={17}/> Cari Mobil Tersedia</a></div></section>
-<section className="benefit-section"><div className="benefit-grid">{benefits.map(({icon:Icon,title,text})=><div className="benefit-card" key={title}><Icon/><div><b>{title}</b><small>{text}</small></div></div>)}</div></section>
-<section className="about-premium" id="tentang"><div className="about-photos"><img className="about-main" src="https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=1100&q=90" alt="Pemandangan alam Bali"/><img className="about-inset" src={hero} alt="Destinasi wisata Bali"/><span className="photo-stamp">Wisata Bali<br/><b>Lebih Berkah</b></span></div><div className="about-copy"><span className="section-kicker">Tentang Kami</span><h2>Bali Driver Muslim</h2><p>Kami adalah layanan transportasi di Bali yang mengutamakan kenyamanan, keamanan, dan nilai-nilai Islam. Dengan sopir Muslim berpengalaman, kami siap menemani perjalanan Anda menjelajahi keindahan Pulau Dewata.</p><Link href="/about/" className="green-button">Selengkapnya <ArrowRight size={15}/></Link></div></section>
-<section className="fleet-section" id="armada"><div className="fleet-heading"><span className="section-kicker">Armada Kami</span><h2>Pilihan Kendaraan Terbaik</h2><p>Pilih kendaraan sesuai jumlah penumpang dan bagasi Anda.</p></div><p className="fleet-count">{filtered.length?`Rekomendasi kendaraan untuk ${passengerCount} penumpang`:`Belum ada rekomendasi otomatis untuk ${passengerCount} penumpang`} · Ketersediaan akhir dikonfirmasi saat booking.</p><div className="fleet-grid">{filtered.map(car=><article className="fleet-card" key={car.name}><div className="fleet-image"><img src={car.image} alt={car.name}/><span className="fleet-tag">{car.type}</span></div><div className="fleet-info"><h3>{car.name}</h3><p>{car.note}</p><div className="fleet-spec"><span><Users size={13}/>{car.seats} penumpang</span><span><Luggage size={13}/>{car.bags} koper</span><span><Wind size={13}/>AC</span></div><div className="fleet-bottom"><b>Harga sesuai kebutuhan</b><a href={whatsappLink("Assalamu’alaikum, saya tertarik menyewa "+car.name+". Kapasitas "+car.seats+" penumpang, "+car.bags+" koper. Mohon info harga.")} target="_blank" rel="noreferrer">Pesan Sekarang <ArrowRight size={13}/></a></div></div></article>)}</div></section>
-<section className="wide-cta"><div><span>Perjalanan Anda, Aman dan Berkah</span><h2>Pesan Sekarang via WhatsApp</h2><p>Dapatkan layanan terbaik dengan mudah dan cepat.</p></div><a href={whatsappLink("Assalamu’alaikum, saya ingin memesan layanan Bali Driver Muslim.")} target="_blank" rel="noreferrer"><MessageCircle size={18}/> Chat Sekarang <ArrowRight size={16}/></a></section></>}
+import { ArrowRight, CheckCircle2, Clock3, Compass, HeartHandshake, MapPin, MessageCircle, ShieldCheck, Users, CarFront, CalendarDays, HelpCircle } from "lucide-react";
+import { whatsappLink } from "@/lib/site";
+
+const hero = "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=2200&q=90";
+const destinations = [
+  { name: "Ubud", detail: "Rice terraces, art, culture and nature.", image: "https://images.unsplash.com/photo-1530789253388-582c481c54b0?auto=format&fit=crop&w=900&q=85" },
+  { name: "Kintamani", detail: "Mountain scenery and views of Lake Batur.", image: "https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=900&q=85" },
+  { name: "Uluwatu", detail: "Dramatic ocean cliffs and beautiful sunsets.", image: "https://images.unsplash.com/photo-1516690561799-46d8f74f9abf?auto=format&fit=crop&w=900&q=85" },
+  { name: "Tanah Lot", detail: "A memorable coastal temple landscape.", image: "https://images.unsplash.com/photo-1573790387438-4da905039392?auto=format&fit=crop&w=900&q=85" }
+];
+const vehicles = [
+  { name: "City Car", detail: "A practical choice for couples and light travel." },
+  { name: "Family MPV", detail: "Comfortable space for family trips and small groups." },
+  { name: "Premium MPV", detail: "An upgraded option for a more spacious journey." },
+  { name: "Group Van", detail: "Suitable for larger groups travelling together." }
+];
+const benefits = [
+  { icon: ShieldCheck, title: "Professional Muslim Driver", text: "Considerate service throughout your Bali journey." },
+  { icon: CarFront, title: "Private Vehicle", text: "Travel together in your own arranged vehicle." },
+  { icon: Compass, title: "Flexible Itinerary", text: "Choose destinations and pace that suit your plans." },
+  { icon: HeartHandshake, title: "Personal Assistance", text: "Friendly communication before and during your trip." }
+];
+const faqs = [
+  { q: "What is included in a Private Tour Bali booking?", a: "Your booking is arranged around a private vehicle and driver for your agreed itinerary. Please confirm the inclusions, duration, pricing and any additional costs with us before confirming." },
+  { q: "Can I customise my Bali itinerary?", a: "Yes. Share the places you would like to visit and your preferred travel dates. We can discuss a practical route based on your schedule." },
+  { q: "Is the driver Muslim?", a: "Our service is positioned as a Bali private tour with a professional Muslim driver. You can discuss any specific travel preferences with us when making an enquiry." },
+  { q: "Which vehicle should I choose?", a: "The suitable vehicle depends on the number of passengers, luggage and availability. Send these details so we can recommend an option; final availability is confirmed directly." },
+  { q: "How do I book?", a: "Contact us through WhatsApp with your travel dates, number of passengers, pick-up area and preferred destinations. We will discuss the arrangement with you." }
+];
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } }))
+};
+
+export default function HomePage() {
+  const bookingMessage = "Assalamu'alaikum, I would like to enquire about a Private Tour Bali with Professional Muslim Driver.\nTravel dates: \nNumber of passengers: \nPick-up area: \nPreferred destinations: ";
+  return <>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+    <section className="premium-hero">
+      <div className="premium-hero-bg" style={{ backgroundImage: `linear-gradient(90deg,rgba(2,28,24,.91),rgba(2,28,24,.66) 52%,rgba(2,28,24,.12)),url(${hero})` }} />
+      <div className="premium-hero-inner">
+        <div className="hero-copy">
+          <span className="gold-pill"><ShieldCheck size={15}/> Private · Muslim-Friendly · Personalised</span>
+          <h1>Private Tour Bali <em>with Professional Muslim Driver</em></h1>
+          <p className="hero-lead">Explore Bali at your own pace with a professional Muslim driver, a private vehicle and an itinerary shaped around your travel plans.</p>
+          <ul className="hero-points">
+            <li><CheckCircle2/> Professional Muslim driver</li>
+            <li><CheckCircle2/> Private and comfortable travel</li>
+            <li><CheckCircle2/> Flexible destinations and schedule</li>
+          </ul>
+          <a className="gold-button" href={whatsappLink(bookingMessage)} target="_blank" rel="noreferrer">Plan Your Private Tour <ArrowRight size={17}/></a>
+        </div>
+        <div className="hero-vehicle"><img src="https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=1000&q=85" alt="Private vehicle for a Bali tour" /></div>
+      </div>
+    </section>
+
+    <section className="benefit-section" aria-label="Private tour benefits">
+      <div className="benefit-grid">{benefits.map(({icon: Icon,title,text})=><article className="benefit-card" key={title}><Icon/><div><b>{title}</b><small>{text}</small></div></article>)}</div>
+    </section>
+
+    <section className="about-premium" id="about">
+      <div className="about-photos">
+        <img className="about-main" src="https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=1100&q=90" alt="Green tropical landscape in Bali" />
+        <img className="about-inset" src={hero} alt="Bali coastline and tropical scenery" />
+        <span className="photo-stamp">Discover Bali<br/><b>Your Way</b></span>
+      </div>
+      <div className="about-copy">
+        <span className="section-kicker">Your Bali Journey</span>
+        <h2>A More Personal Way to Explore Bali</h2>
+        <p>Make the most of your time in Bali with a private tour designed around your interests. Enjoy the flexibility to explore at a comfortable pace, with a professional Muslim driver and a private vehicle for your journey.</p>
+        <p>Whether you are travelling as a couple, with family or with friends, share your plans with us and let’s arrange a trip that works for you.</p>
+        <a className="green-button" href={whatsappLink(bookingMessage)} target="_blank" rel="noreferrer">Discuss Your Trip <ArrowRight size={15}/></a>
+      </div>
+    </section>
+
+    <section className="fleet-section" id="experience">
+      <div className="fleet-heading"><span className="section-kicker">One Service, Made Around You</span><h2>Your Private Tour, Your Way</h2><p>A personal travel experience shaped around your preferred places, pace and needs.</p></div>
+      <div className="grid gap-4 md:grid-cols-3">
+        <article className="rounded-2xl border border-[#e8eee9] p-6"><MapPin className="text-[#087b43]" size={27}/><h3 className="mt-4 font-extrabold text-[#10231e]">Choose Your Destinations</h3><p className="mt-2 text-sm leading-6 text-[#64716a]">Tell us the sights and areas you would like to discover around Bali.</p></article>
+        <article className="rounded-2xl border border-[#e8eee9] p-6"><Clock3 className="text-[#087b43]" size={27}/><h3 className="mt-4 font-extrabold text-[#10231e]">Set Your Own Pace</h3><p className="mt-2 text-sm leading-6 text-[#64716a]">Discuss your preferred schedule and the time you want to spend at each stop.</p></article>
+        <article className="rounded-2xl border border-[#e8eee9] p-6"><Users className="text-[#087b43]" size={27}/><h3 className="mt-4 font-extrabold text-[#10231e]">Travel Your Way</h3><p className="mt-2 text-sm leading-6 text-[#64716a]">Share your group size and luggage so we can discuss a suitable vehicle.</p></article>
+      </div>
+    </section>
+
+    <section className="fleet-section" id="destinations">
+      <div className="fleet-heading"><span className="section-kicker">Explore the Island</span><h2>Discover Bali’s Favourite Destinations</h2><p>Choose the places you want to include in your private Bali tour.</p></div>
+      <div className="fleet-grid">{destinations.map((place)=><article className="fleet-card" key={place.name}><div className="fleet-image"><img src={place.image} alt={place.name + " Bali destination"} /></div><div className="fleet-info"><h3>{place.name}</h3><p>{place.detail}</p><div className="fleet-bottom"><a href={whatsappLink(bookingMessage + "\nDestination of interest: " + place.name)} target="_blank" rel="noreferrer">Include in My Tour <ArrowRight size={13}/></a></div></div></article>)}</div>
+    </section>
+
+    <section className="fleet-section" id="vehicles">
+      <div className="fleet-heading"><span className="section-kicker">Private Transportation</span><h2>Choose a Vehicle for Your Journey</h2><p>Vehicle recommendations depend on passenger numbers, luggage and availability.</p></div>
+      <div className="fleet-grid">{vehicles.map((vehicle)=><article className="fleet-card" key={vehicle.name}><div className="fleet-image"><CarFront size={48} className="text-[#087b43]"/></div><div className="fleet-info"><h3>{vehicle.name}</h3><p>{vehicle.detail}</p><div className="fleet-bottom"><a href={whatsappLink(bookingMessage + "\nVehicle preference: " + vehicle.name)} target="_blank" rel="noreferrer">Ask About This Vehicle <ArrowRight size={13}/></a></div></div></article>)}</div>
+    </section>
+
+    <section className="fleet-section" id="how-to-book">
+      <div className="fleet-heading"><span className="section-kicker">Simple Booking</span><h2>How to Arrange Your Private Tour</h2><p>Start with a few details and we’ll discuss the arrangements with you.</p></div>
+      <div className="grid gap-4 md:grid-cols-3">
+        <article className="rounded-2xl bg-[#f6f8f5] p-6"><CalendarDays className="text-[#087b43]" size={27}/><h3 className="mt-4 font-extrabold">1. Share Your Dates</h3><p className="mt-2 text-sm leading-6 text-[#64716a]">Tell us when you plan to travel and how many people are in your group.</p></article>
+        <article className="rounded-2xl bg-[#f6f8f5] p-6"><MapPin className="text-[#087b43]" size={27}/><h3 className="mt-4 font-extrabold">2. Discuss Your Itinerary</h3><p className="mt-2 text-sm leading-6 text-[#64716a]">Send your pick-up area and the destinations you would like to visit.</p></article>
+        <article className="rounded-2xl bg-[#f6f8f5] p-6"><MessageCircle className="text-[#087b43]" size={27}/><h3 className="mt-4 font-extrabold">3. Confirm on WhatsApp</h3><p className="mt-2 text-sm leading-6 text-[#64716a]">Review the proposed arrangement, price and availability before confirming.</p></article>
+      </div>
+    </section>
+
+    <section className="fleet-section" id="faq">
+      <div className="fleet-heading"><span className="section-kicker">Helpful Information</span><h2>Frequently Asked Questions</h2><p>Useful details before arranging your Bali private tour.</p></div>
+      <div className="mx-auto grid max-w-4xl gap-3">{faqs.map(({q,a})=><details key={q} className="rounded-xl border border-[#e8eee9] bg-white p-5"><summary className="flex cursor-pointer list-none items-center gap-3 font-bold text-[#10231e]"><HelpCircle size={19} className="shrink-0 text-[#087b43]"/>{q}</summary><p className="mt-3 pl-8 text-sm leading-7 text-[#64716a]">{a}</p></details>)}</div>
+    </section>
+
+    <section className="wide-cta" id="book">
+      <div><span>Your Bali Experience Starts Here</span><h2>Ready to Explore Bali?</h2><p>Book your Private Tour Bali with a Professional Muslim Driver.</p></div>
+      <a href={whatsappLink(bookingMessage)} target="_blank" rel="noreferrer"><MessageCircle size={18}/> Enquire on WhatsApp <ArrowRight size={16}/></a>
+    </section>
+  </>;
+}
