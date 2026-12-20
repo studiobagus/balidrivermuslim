@@ -1,34 +1,19 @@
 import Link from "next/link";
-import { Menu, Phone } from "lucide-react";
+import { Menu, MessageCircle, Landmark } from "lucide-react";
 import { whatsappLink } from "@/lib/site";
 
-const nav = [
-  ["Beranda", "/"],
-  ["Layanan", "/services/"],
-  ["Armada", "/fleet/"],
-  ["Tentang Kami", "/about/"],
-  ["Kontak", "/contact/"]
-] as const;
+const nav = [["Beranda","/"],["Tentang","/about/"],["Layanan","/services/"],["Testimoni","/#testimoni"],["Kontak","/contact/"]] as const;
 
 export function Header() {
-  return (
-    <header className="sticky top-0 z-50 border-b border-forest/10 bg-sand/95 backdrop-blur">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
-        <Link href="/" className="flex items-center gap-3" aria-label="Bali Driver Muslim beranda">
-          <span className="grid h-11 w-11 place-items-center rounded-full bg-forest text-lg font-bold text-gold">BD</span>
-          <span className="leading-tight"><strong className="block text-sm tracking-wide text-forest">BALI DRIVER</strong><span className="text-xs tracking-[.22em] text-gold">MUSLIM</span></span>
-        </Link>
-        <nav className="hidden items-center gap-8 md:flex" aria-label="Navigasi utama">
-          {nav.map(([label, href]) => <Link key={href} href={href} className="text-sm font-semibold text-forest/80 transition hover:text-gold">{label}</Link>)}
-        </nav>
-        <a href={whatsappLink("Assalamu'alaikum, saya ingin bertanya tentang layanan Bali Driver Muslim.")} target="_blank" rel="noreferrer" className="hidden items-center gap-2 rounded-full bg-forest px-5 py-3 text-sm font-bold text-white transition hover:bg-forest-dark md:flex"><Phone size={16}/> Hubungi Kami</a>
-        <details className="relative md:hidden">
-          <summary className="list-none rounded-full border border-forest/15 p-3 text-forest" aria-label="Buka menu"><Menu size={20}/></summary>
-          <nav className="absolute right-0 top-14 flex w-52 flex-col gap-1 rounded-2xl border border-forest/10 bg-white p-3 shadow-soft" aria-label="Navigasi mobile">
-            {nav.map(([label, href]) => <Link key={href} href={href} className="rounded-xl px-3 py-3 text-sm font-semibold text-forest hover:bg-sand">{label}</Link>)}
-          </nav>
-        </details>
-      </div>
-    </header>
-  );
+  return <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 backdrop-blur">
+    <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3 lg:px-8">
+      <Link href="/" className="flex items-center gap-2.5 text-forest" aria-label="Bali Driver Muslim beranda">
+        <Landmark className="h-10 w-10 text-green-800" strokeWidth={2.4}/>
+        <span className="text-[15px] font-extrabold leading-[1.05] tracking-tight">Bali Driver<br/>Muslim</span>
+      </Link>
+      <nav className="hidden items-center gap-1 md:flex" aria-label="Navigasi utama">{nav.map(([label,href],i)=><Link key={href} href={href} className={i===0?"rounded-lg bg-emerald-600 px-5 py-2.5 text-sm font-bold text-white":"rounded-lg px-4 py-2.5 text-sm font-semibold text-slate-800 transition hover:bg-emerald-50 hover:text-green-800"}>{label}</Link>)}</nav>
+      <a href={whatsappLink("Assalamu'alaikum, saya ingin bertanya tentang layanan Bali Driver Muslim.")} target="_blank" rel="noreferrer" className="hidden items-center gap-2 rounded-lg bg-green-800 px-4 py-2.5 text-sm font-bold text-white hover:bg-green-900 md:flex"><MessageCircle size={17}/> Chat WhatsApp</a>
+      <details className="relative md:hidden"><summary className="list-none rounded-lg border border-slate-200 p-2.5 text-forest"><Menu size={22}/></summary><nav className="absolute right-0 top-12 flex w-48 flex-col rounded-xl border border-slate-200 bg-white p-2 shadow-xl">{nav.map(([label,href])=><Link key={href} href={href} className="rounded-lg px-3 py-3 text-sm font-semibold text-forest hover:bg-emerald-50">{label}</Link>)}</nav></details>
+    </div>
+  </header>;
 }
