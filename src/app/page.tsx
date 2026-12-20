@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { ArrowRight, CheckCircle2, Clock3, Compass, HeartHandshake, MapPin, MessageCircle, ShieldCheck, Users, CarFront, CalendarDays, HelpCircle } from "lucide-react";
 import { whatsappLink } from "@/lib/site";
 
