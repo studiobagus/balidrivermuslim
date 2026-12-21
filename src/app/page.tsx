@@ -5,11 +5,11 @@ import { whatsappLink } from "@/lib/site";
 
 const basePath = process.env.NODE_ENV === "production" ? "/balidrivermuslim" : "";
 const hero = "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=2200&q=90";
-const destinations = [
-  { name: "Ubud", detail: "Discover rice terraces, local art, traditional villages and lush scenery.", image: "https://images.unsplash.com/photo-1530789253388-582c481c54b0?auto=format&fit=crop&w=900&q=85" },
-  { name: "Kintamani", detail: "Take in the mountain landscape and views around Lake Batur.", image: "https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=900&q=85" },
-  { name: "Uluwatu", detail: "Explore the southern coastline, dramatic cliffs and ocean views.", image: "https://images.unsplash.com/photo-1516690561799-46d8f74f9abf?auto=format&fit=crop&w=900&q=85" },
-  { name: "Tanah Lot", detail: "Visit one of Bali’s best-known coastal temple settings.", image: "https://images.unsplash.com/photo-1573790387438-4da905039392?auto=format&fit=crop&w=900&q=85" }
+const popularTours = [
+  { name: "Ubud & Central Bali", pace: "Relaxed or full-day", detail: "A flexible day among Bali’s cultural heart, green landscapes and local experiences.", highlights: ["Ubud art & village stops", "Rice terrace scenery", "Waterfall or temple options"], image: "https://images.unsplash.com/photo-1530789253388-582c481c54b0?auto=format&fit=crop&w=1100&q=85", tag: "Culture & nature" },
+  { name: "Kintamani & Highlands", pace: "Scenic day out", detail: "Enjoy mountain air and highland views, with time for the stops that interest you most.", highlights: ["Mount Batur viewpoints", "Lake Batur scenery", "Coffee or local stops"], image: "https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=1100&q=85", tag: "Mountain views" },
+  { name: "Uluwatu & South Bali", pace: "Easy-going or packed", detail: "Combine dramatic coastal scenery, beach time and cultural highlights at your own pace.", highlights: ["Uluwatu Temple area", "Beach choices", "Coastal sunset spots"], image: "https://images.unsplash.com/photo-1516690561799-46d8f74f9abf?auto=format&fit=crop&w=1100&q=85", tag: "Coast & sunset" },
+  { name: "Tanah Lot & West Bali", pace: "Flexible day trip", detail: "Make room for iconic coastal views and additional stops based on your interests and timing.", highlights: ["Tanah Lot Temple", "Ocean viewpoints", "Optional nearby stops"], image: "https://images.unsplash.com/photo-1573790387438-4da905039392?auto=format&fit=crop&w=1100&q=85", tag: "Temples & coastline" }
 ];
 const vehicles = [
   { name: "City Car", detail: "A practical option for couples or smaller parties travelling light.", image: `${basePath}/images/vehicles/city-car.webp`, alt: "City car for a private tour in Bali", passengers: "1–3 passengers", luggage: "1–2 bags", category: "Compact" },
@@ -91,9 +91,17 @@ export default function HomePage() {
       </div>
     </section>
 
-    <section className="fleet-section" id="destinations">
-      <div className="fleet-heading"><span className="section-kicker">Places to Discover</span><h2>Explore Bali on Your Private Tour</h2><p>From green highlands to dramatic coastlines, choose the places you would love to experience on your private Bali tour.</p></div>
-      <div className="fleet-grid">{destinations.map((place)=><article className="fleet-card" key={place.name}><div className="fleet-image"><img src={place.image} alt={place.name + " destination in Bali"} /></div><div className="fleet-info"><h3>{place.name}</h3><p>{place.detail}</p><div className="fleet-bottom"><a href={whatsappLink(bookingMessage + "\nDestination of interest: " + place.name)} target="_blank" rel="noreferrer">Ask About This Destination <ArrowRight size={13}/></a></div></div></article>)}</div>
+    <section className="fleet-section" id="popular-tours">
+      <div className="fleet-heading"><span className="section-kicker">Find Your Bali Experience</span><h2>Popular Tours in Bali</h2><p>Explore a few popular trip ideas, then make them your own. Choose a relaxed day or fit in more stops — your itinerary, start time and pace are guided by your preferences.</p></div>
+      <div className="fleet-grid">{popularTours.map((tour)=><article className="fleet-card" key={tour.name}>
+        <div className="fleet-image"><span className="fleet-tag">{tour.tag}</span><img src={tour.image} alt={tour.name + " private tour experience in Bali"} loading="lazy" /></div>
+        <div className="fleet-info"><h3>{tour.name}</h3><p>{tour.detail}</p>
+          <div className="fleet-spec"><span><Clock3 size={14}/>{tour.pace}</span><span><Compass size={14}/>Customisable</span></div>
+          <ul className="tour-highlights">{tour.highlights.map((item)=><li key={item}><CheckCircle2 size={14}/>{item}</li>)}</ul>
+          <div className="fleet-bottom"><a href={whatsappLink(bookingMessage + "\nTour idea: " + tour.name + "\nPreferred pace: Please discuss\nItinerary and timing: I would like to customise these.")} target="_blank" rel="noreferrer">Customise This Tour <ArrowRight size={13}/></a></div>
+        </div>
+      </article>)}</div>
+      <p className="tour-flex-note"><strong>Your trip stays in your hands.</strong> These are starting ideas, not fixed schedules. Request different stops, a later start, longer breaks or a fuller day — we will discuss the route and timing around your preferences.</p>
     </section>
 
     <section className="fleet-section" id="vehicles">
