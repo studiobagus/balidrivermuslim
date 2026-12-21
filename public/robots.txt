@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://studiobagus.github.io/balidrivermuslim/sitemap.xml
