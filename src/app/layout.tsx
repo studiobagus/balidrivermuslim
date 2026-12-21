@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     default: "Private Tour Bali with Professional Muslim Driver | Bali Driver Muslim",
     template: "%s | Bali Driver Muslim"
   },
-  description: "Book a Private Tour Bali with a professional Muslim driver. Explore Bali in a private vehicle with a flexible itinerary, thoughtful service and personal travel arrangements.",
+  description: "Plan a private tour in Bali with a professional Muslim driver. Choose your destinations, discuss a flexible itinerary and travel in a private vehicle arranged for your group.",
   keywords: [
     "Private Tour Bali with Professional Muslim Driver",
     "private tour bali",
@@ -30,13 +30,13 @@ export const metadata: Metadata = {
     url: siteConfig.url + "/",
     siteName: siteConfig.name,
     title: "Private Tour Bali with Professional Muslim Driver",
-    description: "Explore Bali your way with a private vehicle, flexible itinerary and professional Muslim driver.",
+    description: "Explore Bali at your own pace with a private vehicle, a flexible itinerary and a professional Muslim driver.",
     images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Private Tour Bali with Professional Muslim Driver" }]
   },
   twitter: {
     card: "summary_large_image",
     title: "Private Tour Bali with Professional Muslim Driver",
-    description: "Explore Bali your way with a private vehicle and professional Muslim driver."
+    description: "Plan your Bali journey with a private vehicle, flexible itinerary and professional Muslim driver."
   },
   robots: {
     index: true,
