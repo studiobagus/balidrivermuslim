@@ -10,16 +10,18 @@ export const metadata: Metadata = {
     default: "Private Tour Bali with Professional Muslim Driver | Bali Driver Muslim",
     template: "%s | Bali Driver Muslim"
   },
-  description: "Plan a private tour in Bali with a professional Muslim driver. Choose your destinations, discuss a flexible itinerary and travel in a private vehicle arranged for your group.",
+  description: "Book a Private Tour Bali with a professional Muslim driver. Bali Driver Muslim offers a private vehicle, flexible itinerary and personal travel arrangements for your Bali holiday.",
   keywords: [
     "Private Tour Bali with Professional Muslim Driver",
     "private tour bali",
-    "bali driver muslim",
-    "muslim tour bali",
-    "private bali tour with driver",
+    "bali private tour",
     "bali private driver",
-    "professional muslim driver bali",
-    "private transportation bali"
+    "private driver bali",
+    "muslim driver in bali",
+    "bali muslim driver",
+    "private tour bali with muslim driver",
+    "muslim-friendly bali tour",
+    "bali driver muslim"
   ],
   applicationName: siteConfig.name,
   category: "Travel and Tourism",
@@ -29,14 +31,14 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: siteConfig.url + "/",
     siteName: siteConfig.name,
-    title: "Private Tour Bali with Professional Muslim Driver",
-    description: "Explore Bali at your own pace with a private vehicle, a flexible itinerary and a professional Muslim driver.",
+    title: "Private Tour Bali with Professional Muslim Driver | Bali Driver Muslim",
+    description: "Explore Bali with a private vehicle, flexible itinerary and professional Muslim driver. Enquire about your Bali private tour.",
     images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Private Tour Bali with Professional Muslim Driver" }]
   },
   twitter: {
     card: "summary_large_image",
-    title: "Private Tour Bali with Professional Muslim Driver",
-    description: "Plan your Bali journey with a private vehicle, flexible itinerary and professional Muslim driver."
+    title: "Private Tour Bali with Professional Muslim Driver | Bali Driver Muslim",
+    description: "Plan a Bali private tour with your own vehicle, flexible itinerary and professional Muslim driver."
   },
   robots: {
     index: true,

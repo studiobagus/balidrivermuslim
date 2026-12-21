@@ -10,16 +10,16 @@ export function Footer(){
           <span className="text-[#f2c45e]"><Landmark size={34}/></span>
           <div>
             <b className="text-base leading-tight">Bali Driver<br/><i className="text-[#f2c45e] not-italic">Muslim</i></b>
-            <p className="mt-2">Private tours in Bali with a professional Muslim driver and a journey planned around you.</p>
+            <p className="mt-2">Private Tour Bali with a professional Muslim driver. Your private vehicle, flexible itinerary and journey around Bali.</p>
           </div>
         </div>
         <div>
           <h2>Explore</h2>
           <div className="footer-links">
             <Link href="/">Private Tour Bali</Link>
-            <Link href="/services/">Private Tour Services</Link>
+            <Link href="/services/">Bali Private Driver</Link>
             <Link href="/#destinations">Bali Destinations</Link>
-            <Link href="/#vehicles">Private Tour Vehicles</Link>
+            <Link href="/#vehicles">Private Tour Bali Vehicles</Link>
             <Link href="/about/">About Bali Driver Muslim</Link>
             <Link href="/contact/">Contact Us</Link>
           </div>

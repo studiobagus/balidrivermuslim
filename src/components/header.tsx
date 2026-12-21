@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Menu, MessageCircle, Landmark } from "lucide-react";
 import { whatsappLink } from "@/lib/site";
-const nav=[["Private Tour Bali","/#experience"],["Bali Destinations","/#destinations"],["Bali Tour Vehicles","/#vehicles"],["About Bali Driver Muslim","/#about"],["Contact Muslim Driver Bali","/contact/"]] as const;
+const nav=[["Private Tour Bali","/#experience"],["Bali Private Driver","/#vehicles"],["Muslim Driver in Bali","/#about"],["Bali Destinations","/#destinations"],["Contact","/contact/"]] as const;
 export function Header(){return <header className="site-header z-50 text-white">
  <div className="mx-auto flex max-w-[1240px] items-center justify-between px-5 py-3 lg:px-10">
   <Link href="/" className="flex items-center gap-2.5" aria-label="Bali Driver Muslim — Private Tour Bali beranda"><span className="brand-mark"><Landmark size={30}/></span><span className="text-[16px] font-extrabold leading-[1.02] tracking-tight">Bali Driver<br/><i className="text-[#f2c45e] not-italic">Muslim</i></span></Link>
